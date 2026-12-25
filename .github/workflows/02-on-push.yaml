@@ -4,7 +4,7 @@ on: push # short form: runs on every push to any branch
 
 jobs:
   my-build:
-    runs-on: ubuntu:latest
+    runs-on: ubuntu-latest
     steps:
       - name: show what triggered this run
         run: |
