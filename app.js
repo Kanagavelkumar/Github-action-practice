@@ -3,7 +3,7 @@
 
 console.log("Hello GitHub!");
 
-let name = "Developer";
+let name = "Developers";
 let age = 25;
 
 console.log("Name: " + name);
