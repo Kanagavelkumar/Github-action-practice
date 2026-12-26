@@ -1,0 +1,14 @@
+name: scheduled run
+
+on:
+  schedule:
+    - cron: '15 7 * * *'
+
+jobs:
+  scheduled-task:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Nightly keephousing
+        run: echo "Running scheduled job at $(date -u)"
+
+#Note: This job runs on every day 12:45PM IST
