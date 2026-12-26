@@ -1,0 +1,20 @@
+name: 08 - Runners 
+
+on: workflow_dispatch
+
+jobs:
+  linux_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect the linux runner
+        run: |
+          echo "OS         :$RUNNER_OS"
+          echo "Arch       :$RUNNER_ARC"
+          echo "Home       :$HOME"
+          echo "Temp dir   :$RUNNER_TEMP"
+  windows_job:
+    runs-on: windows-latest
+    steps:
+      - name: Inspect the windows runner
+        run: |
+          Write-host "OS is $env:RUNNER_OS"
