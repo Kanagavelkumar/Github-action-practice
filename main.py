@@ -1,3 +1,3 @@
 print("Hello world")
 print("Welcome")
-print("Welcome github actions")
+print("Welcome github action")
