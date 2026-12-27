@@ -11,6 +11,7 @@ jobs:
 
       - name: Run a shell command
         run: echo "Files in the repo:" && ls ls -la
+        run: echo "Commit count:" && git log --oneline | wc -l
 
 
   depth-1:
