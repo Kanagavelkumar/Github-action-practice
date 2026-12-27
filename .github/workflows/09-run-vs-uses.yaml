@@ -45,3 +45,17 @@ jobs:
           fetch-depth: 0                 #Downloads the full commit history instead of just last commit
       - name: show commit count
         run: echo "Commit count:" && git log --oneline | wc -l
+
+
+  Downloads-the-code-from-another-repository:
+    runs-on: ubuntu-latest
+    steps:
+      - name: download code from another repo
+        uses: actions/checkout@v5
+        with:
+          repository: "Kanagavelkumar/webapp"
+          ref: main
+      - name: show details
+        run: |
+          echo "Files in the repo:" && ls -la
+          echo "Commit count:" && git log --oneline | wc -l
