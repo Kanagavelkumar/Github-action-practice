@@ -12,6 +12,9 @@ jobs:
       - name: checkout code
         uses: actions/checkout@v5
 
+      - name: list repository files after checkout
+        run: ls -la
+
       - name: Install node js 20
         uses: actions/setup-node@v6
         with:
