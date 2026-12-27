@@ -1,0 +1,19 @@
+name: 10 checkout
+
+on: workflow_dispatch
+
+jobs:
+  without-checkout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Try to list repository files before checkout
+        run: ls -la
+
+  with-checkout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout the code
+        uses: actions/checkout@v5
+
+      - name: List repository files after checkout
+        run: ls -la
