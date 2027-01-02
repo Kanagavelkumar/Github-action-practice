@@ -1,0 +1,25 @@
+Name: 07 Multiple Events
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+
+jobs:
+  react-to-event:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report which event started this run
+        run: echo "This run was triggered by the '$GITHUB_EVENT_NAME' event"
+
+      - name: Extra step only on pushes to main
+        if: github.event_name == "push"
+        run: echo "A push to main happend - could kick off a deployment here"
+
+      - name: Else step (not push to main)
+        if: github.event_name != "push"
+        run: echo "Not a push to main - skipping deployment"
+
