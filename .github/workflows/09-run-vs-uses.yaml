@@ -1,0 +1,63 @@
+name: 09 - run vs uses
+
+on: workflow_dispatch
+
+jobs:
+  intro:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout the repository code
+        uses: actions/checkout@v5        # default downloads the last commit history
+
+      - name: Run a shell command
+        run: |
+          echo "Files in the repo:" && ls -la
+          echo "Commit count:" && git log --oneline | wc -l
+
+
+  depth-1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout with fetch-depth 1 
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1                 # default downloads the last commit history
+      - name: Show commit count
+        run: echo "Commit count:" && git log --oneline | wc -l
+
+  depth-2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout with fetch-depth 2
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 2                #Downloads the last 2 commits
+      - name: show commit count
+        run: echo "Commit count:" && git log --oneline | wc -l
+
+
+  depth-0:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout with fetch-depth 0
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0                 #Downloads the full commit history instead of just last commit
+      - name: show commit count
+        run: echo "Commit count:" && git log --oneline | wc -l
+
+  Downloads-the-code-from-another-repository:
+    runs-on: ubuntu-latest
+    steps:
+      - name: download code from another repo
+        uses: actions/checkout@v5
+        with:
+          repository: "Kanagavelkumar/webapp"
+          ref: main
+      - name: show details
+        run: |
+          echo "Files in the repo:" && ls -la
+          echo "Commit count:" && git log --oneline | wc -l
+
+
+#Checkout means bring repository code into the GitHub Actions runner
