@@ -1,4 +1,4 @@
-Name: 07 Multiple Events
+name: 07 Multiple Events
 
 on:
   push:
