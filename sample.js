@@ -1,7 +1,7 @@
 // sample.js
 
 // 1. Variables & Constants
-const appName = "Sample App";
+const appName = "Sample Apps";
 let counter = 0;
 
 // 2. Function (Arrow Syntax)
