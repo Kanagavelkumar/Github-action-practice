@@ -15,10 +15,10 @@ jobs:
       - name: list repository files after checkout
         run: ls -la
 
-      - name: Install node js 20
+      - name: Install node js 18
         uses: actions/setup-node@v6
         with:
-          node-version: "20"
+          node-version: "18"
           
 
       - name: check node js version
